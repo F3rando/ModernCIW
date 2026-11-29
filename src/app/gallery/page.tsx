@@ -4,7 +4,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { useFadeIn } from '@/hooks/useFadeIn'
 
 type Category = 'door' | 'gate' | 'railing'
 
@@ -60,8 +59,11 @@ const items: GalleryItem[] = [
   { src: '/staircase2.jpg', alt: 'Iron staircase railing', category: 'railing' },
 ]
 
+// Rendered width of a gallery card: 1 column on phones, 2 on tablets, 3 on desktop.
+// Keeps the browser from downloading a larger image than it needs.
+const GALLERY_SIZES = '(max-width: 768px) calc(100vw - 28px), (max-width: 1100px) 45vw, 350px'
+
 function GalleryContent() {
-  const galleryRef = useFadeIn()
   const searchParams = useSearchParams()
   const requested = searchParams.get('filter')
   const active = filters.some((filter) => filter.id === requested) ? requested : 'all'
@@ -75,7 +77,7 @@ function GalleryContent() {
           : items
 
   return (
-    <main className="gallery-section fade-in-section" ref={galleryRef}>
+    <main className="gallery-section">
       <h1>Inspiration Gallery</h1>
 
       <div className="gallery-filters" role="navigation" aria-label="Filter gallery">
@@ -99,17 +101,10 @@ function GalleryContent() {
             alt={item.alt}
             width={1200}
             height={900}
-            quality={100}
+            sizes={GALLERY_SIZES}
             style={{ width: '100%', height: 'auto', aspectRatio: 'auto' }}
           />
         ))}
-
-        {active === 'all' && (
-          <video controls muted playsInline className="gallery-video">
-            <source src="/welding.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        )}
       </div>
     </main>
   )
