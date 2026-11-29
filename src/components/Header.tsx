@@ -11,7 +11,7 @@ export default function Header() {
             alt="Corona Logo" 
             width={180} 
             height={50}
-            priority
+            loading="eager"
             className="logo-image"
           />
         </Link>

@@ -29,8 +29,8 @@ export default function Home() {
           alt="Showcase Ironwork" 
           width={1200} 
           height={800}
+          sizes="(max-width: 1200px) 100vw, 1160px"
           priority
-          quality={100}
         />
       </section>
 
@@ -43,7 +43,7 @@ export default function Home() {
             alt="Custom Iron Door" 
             width={500} 
             height={600}
-            quality={100}
+            sizes="(max-width: 540px) 100vw, 500px"
           />
         </div>
         <div className="feature-text">
@@ -66,7 +66,7 @@ export default function Home() {
             alt="Custom Iron Gate" 
             width={500} 
             height={600}
-            quality={100}
+            sizes="(max-width: 540px) 100vw, 500px"
           />
         </div>
         <div className="feature-text">
@@ -84,7 +84,7 @@ export default function Home() {
             alt="Custom Staircase and Balcony" 
             width={500} 
             height={600}
-            quality={100}
+            sizes="(max-width: 540px) 100vw, 500px"
           />
         </div>
         <div className="feature-text">

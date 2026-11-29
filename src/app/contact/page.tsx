@@ -3,7 +3,7 @@ export default function Contact() {
     <>
       <main className="contact-us-header">
         <h1>Contact Us</h1>
-        <p>We'd love to hear about your project. Fill out the form below and we'll get back to you shortly.</p>
+        <p>We&apos;d love to hear about your project. Fill out the form below and we&apos;ll get back to you shortly.</p>
       </main>
 
       <section className="contact-section">

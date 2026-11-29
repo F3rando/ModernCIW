@@ -158,14 +158,20 @@ body {
   margin-top: 10px;
 }
 
+/* Content is visible by default (no JS / no IntersectionObserver needed).
+   useFadeIn adds .fade-pending only to below-the-fold sections once JS runs,
+   then .is-visible when they scroll into view (with a timeout safety net). */
 .fade-in-section {
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.fade-in-section.fade-pending {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 1s ease-out, transform 1s ease-out;
   will-change: opacity, transform;
 }
 
-.fade-in-section.is-visible {
+.fade-in-section.fade-pending.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -290,8 +296,7 @@ body {
   margin: 0 auto;
 }
 
-.gallery-grid img,
-.gallery-grid video {
+.gallery-grid img {
   width: 100%;
   height: auto;
   object-fit: contain;
@@ -301,8 +306,7 @@ body {
   background-color: #f7f7f7;
 }
 
-.gallery-grid img:hover,
-.gallery-grid video:hover {
+.gallery-grid img:hover {
   transform: scale(1.02);
 }
 
